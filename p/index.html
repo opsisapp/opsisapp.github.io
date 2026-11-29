@@ -37,6 +37,33 @@
   </div>
 </main>
 <script>
+  // In the friend's language when Opsis speaks it.
+  const words = {
+    ru: ["Пресет от друга", "Пресет для Opsis", "Установите Opsis и откройте эту ссылку ещё раз, чтобы добавить пресет.",
+         "Скачать Opsis в App Store", "У меня есть Opsis — открыть пресет", "Открываем App Store…", "Opsis — приложение для iPhone."],
+    de: ["Preset von einem Freund", "Ein Opsis-Preset", "Lade Opsis und öffne diesen Link erneut, um das Preset hinzuzufügen.",
+         "Opsis im App Store laden", "Ich habe Opsis – Preset öffnen", "App Store wird geöffnet …", "Opsis ist eine iPhone-App."],
+    es: ["Preajuste de un amigo", "Un preajuste de Opsis", "Descarga Opsis y vuelve a abrir este enlace para añadir el preajuste.",
+         "Descargar Opsis en la App Store", "Tengo Opsis: abrir el preajuste", "Abriendo la App Store…", "Opsis es una app para iPhone."],
+    fr: ["Préréglage d’un ami", "Un préréglage Opsis", "Installez Opsis, puis rouvrez ce lien pour ajouter le préréglage.",
+         "Télécharger Opsis sur l’App Store", "J’ai Opsis — ouvrir le préréglage", "Ouverture de l’App Store…", "Opsis est une app pour iPhone."],
+    ja: ["友だちからのプリセット", "Opsisのプリセット", "Opsisを入手してから、もう一度このリンクを開くとプリセットを追加できます。",
+         "App StoreでOpsisを入手", "Opsisを持っている — プリセットを開く", "App Storeを開いています…", "OpsisはiPhone用のアプリです。"],
+    pt: ["Predefinição de um amigo", "Uma predefinição do Opsis", "Baixe o Opsis e abra este link de novo para adicionar a predefinição.",
+         "Baixar o Opsis na App Store", "Tenho o Opsis — abrir a predefinição", "Abrindo a App Store…", "O Opsis é um app para iPhone."]
+  };
+  const lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+  const t = words[lang];
+  if (t) {
+    document.documentElement.lang = lang;
+    document.querySelector(".eyebrow").textContent = t[0];
+    document.getElementById("name").textContent = t[1];
+    document.getElementById("note").textContent = t[2];
+    document.getElementById("store").textContent = t[3];
+    document.getElementById("open").textContent = t[4];
+    document.getElementById("wait").textContent = t[5];
+  }
+
   // The preset travels in the fragment, so it never reaches this server.
   const store = "https://apps.apple.com/app/id6829855960";
   const data = location.hash.slice(1);
@@ -60,7 +87,7 @@
   if (isApple) {
     setTimeout(() => { location.href = store; }, 1500);
   } else {
-    document.getElementById("wait").textContent = "Opsis is an iPhone app.";
+    document.getElementById("wait").textContent = t ? t[6] : "Opsis is an iPhone app.";
   }
 </script>
 </body>
