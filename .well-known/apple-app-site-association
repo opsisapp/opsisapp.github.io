@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["UG9KWA6KLC.com.salmanabdullayev.NightVisionCamera"],
+        "components": [
+          { "/": "/p/*", "comment": "Shared Opsis presets" }
+        ]
+      }
+    ]
+  }
+}
