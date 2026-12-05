@@ -3,26 +3,309 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Opsis</title>
-<meta name="description" content="Opsis, a camera app of film, tape and night looks for iPhone.">
+<title>Opsis — 100+ looks. One camera.</title>
+<meta name="description" content="Opsis is a camera for iPhone with more than 100 film, tape, instant and night looks, applied while you shoot.">
 <meta name="apple-itunes-app" content="app-id=6829855960">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Opsis — 100+ looks. One camera.">
+<meta property="og:description" content="Film, tape, instant and night looks for iPhone, applied while you shoot.">
+<meta property="og:image" content="https://opsisapp.github.io/assets/og.jpg">
+<meta property="og:url" content="https://opsisapp.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-  :root { color-scheme: dark; --ink: #f2efe8; --dim: #9a968e; --accent: #ffcf4a; --bg: #0a0a0b; }
-  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
-         font: 16px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
-         display: grid; place-items: center; padding: 24px 16px; box-sizing: border-box; }
-  main { max-width: 420px; text-align: center; }
-  h1 { font-size: 34px; margin: 0 0 8px; letter-spacing: .02em; }
-  p { color: var(--dim); margin: 0 0 28px; }
-  a { display: inline-block; background: var(--accent); color: #000; font-weight: 600; text-decoration: none;
-      border-radius: 999px; padding: 15px 28px; }
+  :root {
+    color-scheme: dark;
+    --bg: #000; --ink: #f5f5f7; --dim: #86868b; --line: rgba(255,255,255,.12);
+    --amber: #ffb547; --green: #57ff86; --card: #101012;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 var(--sans);
+         -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  img, video { display: block; max-width: 100%; }
+  a { color: inherit; }
+
+  /* Bar */
+  .bar { position: sticky; top: 0; z-index: 10; height: 52px; display: flex; align-items: center;
+         justify-content: space-between; padding: 0 max(20px, env(safe-area-inset-left));
+         background: rgba(0,0,0,.72); backdrop-filter: saturate(180%) blur(20px);
+         -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; letter-spacing: .01em; }
+  .brand img { width: 26px; height: 26px; border-radius: 7px; }
+  .get { text-decoration: none; font-size: 13px; font-weight: 600; background: var(--ink); color: #000;
+         border-radius: 999px; padding: 6px 14px; }
+
+  /* Type */
+  .eyebrow { font: 600 12px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
+  h1, h2 { margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: -.02em; line-height: .98; }
+  h1 { font-size: clamp(46px, 9vw, 112px); }
+  h2 { font-size: clamp(40px, 7vw, 88px); }
+  .pill { display: inline-block; border: .055em solid currentColor; border-radius: 999px; padding: 0 .22em; line-height: .95; }
+  .lede { font-size: clamp(19px, 2.2vw, 24px); line-height: 1.38; color: var(--dim); max-width: 34em; margin: 22px auto 0; font-weight: 500; }
+  .lede b { color: var(--ink); font-weight: 600; }
+
+  section { padding: clamp(90px, 14vw, 170px) 22px; text-align: center; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+
+  /* Buttons */
+  .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 34px; text-decoration: none;
+         background: var(--ink); color: #000; font-weight: 600; font-size: 17px; border-radius: 999px; padding: 15px 28px;
+         transition: transform .2s ease; }
+  .cta:hover { transform: scale(1.03); }
+  .fine { margin-top: 14px; font-size: 14px; color: var(--dim); }
+
+  /* Phone */
+  .phone { width: min(340px, 78vw); margin: 0 auto; padding: 11px; border-radius: 54px; background: #1a1a1c;
+           box-shadow: 0 0 0 1px rgba(255,255,255,.14) inset, 0 40px 120px rgba(0,0,0,.8); }
+  .phone > * { width: 100%; height: auto; border-radius: 44px; aspect-ratio: 1320 / 2868; object-fit: cover; background: #000; }
+  .stage { margin-top: clamp(56px, 8vw, 90px); position: relative; }
+  .glow { position: absolute; inset: 10% 20% auto; height: 60%; filter: blur(90px); opacity: .45; z-index: -1; border-radius: 50%; }
+
+  /* Hero */
+  .hero { padding-top: clamp(70px, 10vw, 120px); }
+  .hero .icon { width: 96px; height: 96px; border-radius: 22px; margin: 0 auto 30px; box-shadow: 0 10px 40px rgba(60,120,255,.25); }
+
+  /* Ring */
+  .looks { position: relative; width: min(560px, 100%); margin: clamp(50px, 7vw, 80px) auto 0; aspect-ratio: 3 / 4;
+           border-radius: 28px; overflow: hidden; background: #111; }
+  .looks img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
+  .looks img.on { opacity: 1; }
+  .look-name { position: absolute; left: 0; right: 0; bottom: 22px; font: 600 13px/1 var(--mono); letter-spacing: .2em;
+               text-transform: uppercase; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+  .dial { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; max-width: 640px; margin: 26px auto 0; }
+  .dial button { font: 600 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim);
+                 background: none; border: 1px solid var(--line); border-radius: 999px; padding: 9px 12px; cursor: pointer;
+                 transition: color .2s, border-color .2s, background .2s; }
+  .dial button[aria-pressed="true"] { color: #000; background: var(--amber); border-color: var(--amber); }
+
+  /* Split feature */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 100px); align-items: center; text-align: left; }
+  .split .lede { margin-left: 0; }
+  .split.flip .copy { order: 2; }
+  .night h2, .night .eyebrow { color: var(--green); }
+  .amber { color: var(--amber); }
+
+  /* Grid */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; text-align: left; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 30px 28px 32px; min-height: 210px;
+          display: flex; flex-direction: column; justify-content: flex-end; }
+  .tile .eyebrow { color: var(--amber); margin-bottom: 14px; }
+  .tile h3 { margin: 0 0 8px; font-size: 24px; line-height: 1.15; letter-spacing: -.01em; }
+  .tile p { margin: 0; color: var(--dim); font-size: 16px; }
+
+  /* Film */
+  .film { width: min(380px, 84vw); margin: 56px auto 0; border-radius: 30px; overflow: hidden; background: #111;
+          box-shadow: 0 0 0 1px var(--line); }
+  .film video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+
+  /* Statement */
+  .statement h2 { font-size: clamp(38px, 6.4vw, 80px); }
+  .statement h2 span { display: block; }
+  .statement h2 span + span { color: var(--dim); }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); padding: 34px 22px 48px; color: var(--dim); font-size: 13px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; align-items: center; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  footer a { text-decoration: none; color: var(--ink); }
+  footer a:hover { text-decoration: underline; }
+
+  /* Motion */
+  .reveal { opacity: 0; transform: translateY(36px); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .looks img { transition: none; }
+  }
+
+  @media (max-width: 820px) {
+    .split { grid-template-columns: 1fr; text-align: center; }
+    .split .lede { margin-left: auto; }
+    .split.flip .copy { order: 0; }
+    .grid { grid-template-columns: 1fr; }
+    .tile { min-height: 0; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Opsis</h1>
-  <p>A camera of film, tape and night looks for iPhone.</p>
-  <a href="https://apps.apple.com/app/id6829855960">Get Opsis on the App Store</a>
+
+<header class="bar">
+  <a class="brand" href="#top"><img src="/assets/icon-256.png" alt="">Opsis</a>
+  <a class="get" href="https://apps.apple.com/app/id6829855960">Download</a>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <img class="icon reveal" src="/assets/icon-256.png" alt="Opsis app icon" width="96" height="96">
+      <div class="eyebrow reveal">Opsis 2.0 · Camera for iPhone</div>
+      <h1 class="reveal" style="margin-top:22px">100+ looks.<br>One <span class="pill">camera</span>.</h1>
+      <p class="lede reveal">Film, tape, instant prints and night optics, <b>applied while you shoot</b>. The clip is ready when you stop.</p>
+      <div class="reveal">
+        <a class="cta" href="https://apps.apple.com/app/id6829855960">Get Opsis on the App Store</a>
+        <div class="fine">Free to start · Opsis Pro is a one-time purchase</div>
+      </div>
+      <div class="stage reveal">
+        <div class="glow" style="background:#c98a2c"></div>
+        <div class="phone"><img src="/assets/cam-super8.jpg" alt="Opsis camera with the Super 8 look" width="690" height="1500"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow reveal">The ring</div>
+      <h2 class="reveal" style="margin-top:20px">Turn the <span class="pill">ring</span>.</h2>
+      <p class="lede reveal">Every look sits around the shutter. Turn the ring and the picture changes. Hold a look to see it on your scene before you shoot.</p>
+      <div class="looks reveal" id="looks" aria-live="polite">
+        <div class="look-name" id="lookName"></div>
+      </div>
+      <div class="dial reveal" id="dial" aria-label="Looks"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="copy">
+        <div class="eyebrow reveal amber">Real film</div>
+        <h2 class="reveal" style="margin-top:20px">Instant <span class="pill">film</span>.</h2>
+        <p class="lede reveal">Take the shot and a print slides out of the top of the screen. <b>Shake the phone</b> and watch it develop.</p>
+      </div>
+      <div class="reveal">
+        <div class="phone"><video src="/assets/instant.mp4" poster="/assets/instant-poster.jpg" autoplay muted loop playsinline aria-label="An instant print ejecting in Opsis"></video></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="night">
+    <div class="wrap split flip">
+      <div class="copy">
+        <div class="eyebrow reveal">Night optics</div>
+        <h2 class="reveal" style="margin-top:20px">See the <span class="pill">night</span>.</h2>
+        <p class="lede reveal">Green and white phosphor, amber instrument screens, eyepiece glow and IR Night with REC, battery and date on screen. <b>These are looks</b>: the iPhone does not capture infrared.</p>
+      </div>
+      <div class="reveal" style="position:relative">
+        <div class="glow" style="background:#1f7a3a"></div>
+        <div class="phone"><img src="/assets/peek-green.jpg" alt="The Green Phosphor look through a night scope" loading="lazy" width="690" height="1500"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="copy">
+        <div class="eyebrow reveal amber">Era Studio</div>
+        <h2 class="reveal" style="margin-top:20px">Seal a <span class="pill">moment</span>.</h2>
+        <p class="lede reveal">Put a photo in a time capsule and open it years later, faded and creased like a real print. <b>LiDAR photos</b> let you step inside the picture.</p>
+      </div>
+      <div class="reveal">
+        <div class="phone"><img src="/assets/capsule-tray.jpg" alt="Era Studio sealing a photo for 10 years" loading="lazy" width="690" height="1500"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow reveal">And more</div>
+      <h2 class="reveal" style="margin-top:20px">Made for your <span class="pill">thumb</span>.</h2>
+      <div class="grid">
+        <div class="tile reveal"><div class="eyebrow">Front + Back</div><h3>Both cameras at once.</h3><p>Drag, pinch and swap the small picture while you film.</p></div>
+        <div class="tile reveal"><div class="eyebrow">Editor</div><h3>Change the look later.</h3><p>The original is always kept. Light, HSL, curves, grain, borders, light leaks and lenses.</p></div>
+        <div class="tile reveal"><div class="eyebrow">Labs</div><h3>The experimental side.</h3><p>Time Cube, Time Tunnel, holograms and voxels.</p></div>
+        <div class="tile reveal"><div class="eyebrow">Presets</div><h3>Share your look.</h3><p>Send a preset as a link or a QR code. It opens straight in Opsis.</p></div>
+        <div class="tile reveal"><div class="eyebrow">Tapes</div><h3>Sound of the medium.</h3><p>VHS-C, Hi-Band 8, MiniDV and Super 8 record with the character of their tape.</p></div>
+        <div class="tile reveal"><div class="eyebrow">iPhone Duo</div><h3>Ready to unfold.</h3><p>The camera fits the outer screen, the inner screen and everything between.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow reveal">30 seconds</div>
+      <h2 class="reveal" style="margin-top:20px">Watch the <span class="pill">film</span>.</h2>
+      <div class="film reveal">
+        <video src="/assets/film.mp4" poster="/assets/film-poster.jpg" controls playsinline preload="none" aria-label="Opsis promo film"></video>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement">
+    <div class="wrap">
+      <h2 class="reveal"><span>No ads. No accounts.</span><span>No data collection.</span></h2>
+      <p class="lede reveal">Everything happens on your iPhone. Your photos never leave it unless you share them.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="eyebrow reveal amber">Opsis Pro</div>
+      <h2 class="reveal" style="margin-top:20px">Pay <span class="pill">once</span>.</h2>
+      <p class="lede reveal">Two or three looks from every collection are free. Opsis Pro unlocks every look, Era Studio and the labs, removes the “Shot on Opsis” mark, and includes every look still to come. <b>No subscription.</b></p>
+      <div class="reveal">
+        <a class="cta" href="https://apps.apple.com/app/id6829855960">Get Opsis on the App Store</a>
+        <div class="fine">iPhone · iOS 17 or later</div>
+      </div>
+    </div>
+  </section>
+
 </main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Salman Abdullayev</div>
+    <nav>
+      <a href="https://docs.google.com/document/d/1CE6TA9lvfBKdHFdugrU10DDClqCN5sbaZmDsUbmBtbk/edit?usp=sharing">Privacy Policy</a>
+      <a href="https://docs.google.com/document/d/1nwi3YSHtw63WCZYXSl6sTX7WT_89P_2UkZwsPBWu4To/edit?usp=sharing">Terms of Use</a>
+      <a href="mailto:abdullayev235@icloud.com">Support</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // The ring: one scene, every look.
+  const looks = [
+    ["super8", "Super 8"], ["faded1978", "Faded Print 1978"], ["greenPhosphor", "Green Phosphor"],
+    ["chrome64", "Chrome 64"], ["vhs", "VHS-C Home"], ["noir", "Noir"], ["expiredSummer", "Expired Summer"],
+    ["tealOrange", "Teal & Orange"], ["night800", "Night 800"], ["pinhole", "Pinhole $1"],
+    ["cinemaNeon", "Neon Narrative"], ["flamingoFade", "Flamingo Fade"], ["aeroIR", "Aero IR"]
+  ];
+  const box = document.getElementById("looks"), dial = document.getElementById("dial"), name = document.getElementById("lookName");
+  const imgs = looks.map(([file, title], i) => {
+    const img = new Image();
+    img.alt = title + " look"; img.decoding = "async"; if (i > 0) img.loading = "lazy";
+    img.src = "/assets/looks/" + file + ".jpg";
+    box.insertBefore(img, name);
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = title;
+    b.addEventListener("click", () => { show(i); stop(); });
+    dial.appendChild(b);
+    return img;
+  });
+  const buttons = [...dial.children];
+  let current = -1, timer = null;
+  function show(i) {
+    if (i === current) return;
+    imgs.forEach((img, k) => img.classList.toggle("on", k === i));
+    buttons.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+    name.textContent = looks[i][1]; current = i;
+  }
+  function start() { if (!timer) timer = setInterval(() => show((current + 1) % looks.length), 1700); }
+  function stop() { clearInterval(timer); timer = null; }
+  show(0);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!still) new IntersectionObserver(([e]) => e.isIntersecting ? start() : stop(), { threshold: .4 }).observe(box);
+
+  // Reveal on scroll.
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
 </body>
 </html>
