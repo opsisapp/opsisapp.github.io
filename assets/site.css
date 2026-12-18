@@ -130,6 +130,10 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
   .props { height: 380vh; }
   footer .wrap { flex-direction: column-reverse; align-items: flex-start; }
 }
+@media (max-width: 360px) {
+  .btn { font-size: 15px; padding: 12px 20px; white-space: nowrap; }
+  .nav nav { gap: 12px; }
+}
 
 /* ---------- Reduced motion: everything still, nothing pinned ---------- */
 @media (prefers-reduced-motion: reduce) {
