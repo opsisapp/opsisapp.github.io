@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Opsis Support</title>
+<meta name="description" content="Questions about Opsis? Write to abdullayev235@icloud.com.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="nav solid">
+  <a class="brand" href="/" aria-label="Opsis, home"><img src="/assets/icon-256.png" alt="" width="24" height="24">Opsis</a>
+  <nav>
+    <a href="/support/" aria-current="page">Support</a>
+    <a class="pill" href="https://apps.apple.com/app/id6829855960">Download</a>
+  </nav>
+</header>
+
+<main>
+  <section class="support">
+    <div class="wrap">
+      <img class="icon" src="/assets/icon-256.png" alt="Opsis app icon" width="84" height="84">
+      <h1>Support.</h1>
+      <p class="sub">A question, a bug or an idea for a look? Write to us.</p>
+      <a class="addr" href="mailto:abdullayev235@icloud.com?subject=Opsis%20Support">abdullayev235@icloud.com</a>
+      <div class="actions">
+        <a class="btn" href="mailto:abdullayev235@icloud.com?subject=Opsis%20Support">Write an email</a>
+        <button class="btn ghost" id="copy" type="button" hidden>Copy address</button>
+      </div>
+      <p class="copied" id="copied" role="status"></p>
+    </div>
+  </section>
+
+  <section class="faq" aria-label="Before you write">
+    <h3>Restore Opsis Pro</h3>
+    <p>Opsis Pro is a one-time purchase tied to your Apple Account. On a new iPhone, tap Restore purchase in the app’s settings or on the Opsis Pro screen.</p>
+    <h3>Infrared</h3>
+    <p>Night optics in Opsis are looks. The iPhone camera does not capture infrared.</p>
+    <h3>Your photos</h3>
+    <p>Opsis has no accounts and collects no data. Photos and videos are processed on your iPhone and leave it only when you share them.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Salman Abdullayev</div>
+    <nav>
+      <a href="https://docs.google.com/document/d/1CE6TA9lvfBKdHFdugrU10DDClqCN5sbaZmDsUbmBtbk/view">Privacy Policy</a>
+      <a href="https://docs.google.com/document/d/1nwi3YSHtw63WCZYXSl6sTX7WT_89P_2UkZwsPBWu4To/view">Terms of Use</a>
+      <a href="/">Opsis</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Mail links do nothing on a computer with no mail app set up, so the address can also be copied.
+  const copy = document.getElementById("copy"), copied = document.getElementById("copied");
+  const address = "abdullayev235@icloud.com";
+  copy.hidden = false;
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(address); copied.textContent = "Copied. Paste it into any mail app."; }
+    catch {
+      getSelection().selectAllChildren(document.querySelector(".addr"));
+      let ok = false; try { ok = document.execCommand("copy"); } catch {}
+      copied.textContent = ok ? "Copied. Paste it into any mail app." : "The address is selected: copy it from here.";
+    }
+    copied.classList.add("on");
+    clearTimeout(copy.t); copy.t = setTimeout(() => copied.classList.remove("on"), 3500);
+  });
+</script>
+</body>
+</html>
